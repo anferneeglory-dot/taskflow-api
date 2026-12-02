@@ -36,3 +36,9 @@ def test_pagination_large_result_set(auth_client):
     assert len(first | second) == 120 and not first & second
 
     assert auth_client.get("/tasks", params={"limit": 101}).status_code == 422
+
+
+def test_root_redirects_to_docs(client):
+    res = client.get("/", follow_redirects=False)
+    assert res.status_code in (302, 307)
+    assert res.headers["location"] == "/docs"
