@@ -24,7 +24,7 @@ Python · FastAPI · SQLAlchemy · Pydantic v2 · python-jose (JWT) · bcrypt ·
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/anferneeglory-dot/taskflow-api)
 
-Hosted on Render's free tier via the included `render.yaml` blueprint. Interactive docs: `https://<your-service>.onrender.com/docs` (free instances sleep when idle, so the first request can take ~30s; the demo uses SQLite, so data resets on redeploy).
+Hosted on Render's free tier via the included `render.yaml` blueprint. **Try it live:** https://taskflow-api-4e9t.onrender.com/docs (free instances sleep when idle, so the first request can take ~30s; the demo uses SQLite, so data resets on redeploy).
 
 ## Running locally
 
