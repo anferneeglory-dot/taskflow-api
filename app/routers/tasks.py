@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
@@ -20,13 +20,15 @@ def _get_owned_task(task_id: int, db: Session, user: models.User) -> models.Task
 @router.get("", response_model=List[schemas.TaskOut])
 def list_tasks(
     status_filter: Optional[models.TaskStatus] = None,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(50, ge=1, le=100),
     db: Session = Depends(get_db),
     user: models.User = Depends(get_current_user),
 ):
     query = db.query(models.Task).filter(models.Task.owner_id == user.id)
     if status_filter:
         query = query.filter(models.Task.status == status_filter)
-    return query.order_by(models.Task.created_at.desc()).all()
+    return query.order_by(models.Task.created_at.desc(), models.Task.id.desc()).offset(skip).limit(limit).all()
 
 
 @router.post("", response_model=schemas.TaskOut, status_code=status.HTTP_201_CREATED)

@@ -12,12 +12,19 @@ Each user registers an account, logs in to get a bearer token, and manages their
 - Per-user data isolation (ownership enforced at the query level)
 - Status tracking (`todo` / `in_progress` / `done`) with filtering
 - Automatic OpenAPI docs at `/docs`
-- Test suite covering auth, ownership, and task lifecycle (pytest + FastAPI `TestClient`)
+- Pagination on task listing (`skip` / `limit`)
+- Test suite covering auth (incl. expired/invalid JWTs), ownership, pagination, and task lifecycle (pytest + FastAPI `TestClient`)
 - Dockerized, with a GitHub Actions CI pipeline running the test suite on every push
 
 ## Tech stack
 
 Python · FastAPI · SQLAlchemy · Pydantic v2 · python-jose (JWT) · bcrypt · pytest · Docker · GitHub Actions
+
+## Live demo
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/anferneeglory-dot/taskflow-api)
+
+Hosted on Render's free tier via the included `render.yaml` blueprint. Interactive docs: `https://<your-service>.onrender.com/docs` (free instances sleep when idle, so the first request can take ~30s; the demo uses SQLite, so data resets on redeploy).
 
 ## Running locally
 
@@ -51,7 +58,7 @@ pytest -v
 |--------|-----------------|---------------------------------------|----------------|
 | POST   | `/auth/register`| Create an account                     | No             |
 | POST   | `/auth/login`    | Get a JWT access token                | No             |
-| GET    | `/tasks`         | List your tasks (optional `status_filter`) | Yes       |
+| GET    | `/tasks`         | List your tasks (optional `status_filter`, `skip`, `limit` ≤ 100) | Yes |
 | POST   | `/tasks`         | Create a task                         | Yes            |
 | GET    | `/tasks/{id}`    | Get one of your tasks                 | Yes            |
 | PATCH  | `/tasks/{id}`    | Update one of your tasks              | Yes            |
