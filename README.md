@@ -14,17 +14,21 @@ Each user registers an account, logs in to get a bearer token, and manages their
 - Automatic OpenAPI docs at `/docs`
 - Pagination on task listing (`skip` / `limit`)
 - Test suite covering auth (incl. expired/invalid JWTs), ownership, pagination, and task lifecycle (pytest + FastAPI `TestClient`)
-- Dockerized, with a GitHub Actions CI pipeline running the test suite on every push
+- React front end (Vite) with its own Vitest test suite
+- Dockerized, with a GitHub Actions CI pipeline running the backend and frontend tests on every push
 
 ## Tech stack
 
-Python · FastAPI · SQLAlchemy · Pydantic v2 · python-jose (JWT) · bcrypt · pytest · Docker · GitHub Actions
+Python · FastAPI · React · Vite · Vitest · SQLAlchemy · Pydantic v2 · python-jose (JWT) · bcrypt · pytest · Docker · GitHub Actions
 
 ## Live demo
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/anferneeglory-dot/taskflow-api)
 
-Hosted on Render's free tier via the included `render.yaml` blueprint. **Try it live:** https://taskflow-api-4e9t.onrender.com/docs (free instances sleep when idle, so the first request can take ~30s; the demo uses SQLite, so data resets on redeploy).
+- **Web app (React):** https://taskflow-web-athy.onrender.com — sign up, log in, add, filter and update tasks.
+- **API docs (Swagger):** https://taskflow-api-4e9t.onrender.com/docs
+
+Hosted on Render's free tier via the included `render.yaml` blueprint (free instances sleep when idle, so the first request can take ~30s; the demo uses SQLite, so data resets on redeploy).
 
 ## Running locally
 
@@ -37,6 +41,17 @@ uvicorn app.main:app --reload
 ```
 
 Visit `http://127.0.0.1:8000/docs` for interactive API docs.
+
+## Front end
+
+A small React 19 + Vite app in [`frontend/`](frontend) that talks to the API (JWT stored in localStorage, 401 logs you out). Tested with Vitest + Testing Library.
+
+```bash
+cd frontend
+npm install
+npm run dev     # http://localhost:5173 (set VITE_API_URL to point at a local API)
+npm test
+```
 
 ## Running with Docker
 
