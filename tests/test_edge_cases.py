@@ -42,3 +42,12 @@ def test_root_redirects_to_docs(client):
     res = client.get("/", follow_redirects=False)
     assert res.status_code in (302, 307)
     assert res.headers["location"] == "/docs"
+
+
+def test_cors_allows_frontend_origin(client):
+    res = client.options(
+        "/tasks",
+        headers={"Origin": "https://example.com", "Access-Control-Request-Method": "GET"},
+    )
+    assert res.status_code == 200
+    assert res.headers.get("access-control-allow-origin") in ("*", "https://example.com")
